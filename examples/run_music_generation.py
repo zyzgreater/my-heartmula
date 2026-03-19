@@ -47,12 +47,16 @@ def parse_args():
     parser.add_argument("--codec_device", type=str2device, default="cuda")
     parser.add_argument("--mula_dtype", type=str2dtype, default="bfloat16")
     parser.add_argument("--codec_dtype", type=str2dtype, default="float32")
-    parser.add_argument("--lazy_load", type=str2bool, default=False)
+    parser.add_argument("--lazy_load", type=str2bool, default=True)
     return parser.parse_args()
 
 
 if __name__ == "__main__":
     args = parse_args()
+
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()
+        print("Emptying CUDA cache...")
     pipe = HeartMuLaGenPipeline.from_pretrained(
         args.model_path,
         device={

@@ -36,5 +36,5 @@ class HeartTranscriptorPipeline(AutomaticSpeechRecognitionPipeline):
             device=device,
             dtype=dtype,
             chunk_length_s=30,
-            batch_size=16,
+            batch_size=16,#原16
         )
